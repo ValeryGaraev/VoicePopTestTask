@@ -1,0 +1,59 @@
+openapi: 3.0.0
+info:
+  title: Pixabay API
+  version: '1.0.0'
+servers:
+  - url: https://pixabay.com
+paths:
+  /api/:
+    get:
+      operationId: getPhotos
+      parameters:
+        - in: query
+          name: q
+          schema:
+            type: string
+          required: true
+        - in: query
+          name: per_page
+          schema:
+            type: integer
+          required: true
+      security:
+        - apiKeyQuery: []
+      responses:
+        '200':
+          description: Успешный ответ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PhotosResponse'
+        '400':
+          description: Некорректный запрос
+components:
+  schemas:
+    PhotosResponse:
+      type: object
+      properties:
+        hits:
+          $ref: '#/components/schemas/Photos'
+    Photos:
+      type: array
+      items:
+        type: object
+        properties:
+          tags:
+            type: string
+          previewURL:
+            type: string
+          previewWidth:
+            type: integer
+          previewHeight:
+            type: integer
+          webformatURL:
+            type: string
+  securitySchemes:
+    apiKeyQuery:
+      type: apiKey
+      in: query
+      name: key
